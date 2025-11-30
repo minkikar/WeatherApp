@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+    <div class="card" role="main">
+      <div class="left">
+        <div class="search" aria-label="search">
+          <input id="cityInput" type="search" placeholder="Search city (e.g. London)" value="London" aria-label="city" />
+          <button id="searchBtn" aria-label="search-btn">Search</button>
+        </div>
+
+        <div class="location">
+          <div>
+            <div id="locName" style="font-size:20px;font-weight:700">—</div>
+            <div class="meta" id="locMeta">—</div>
+          </div>
+          <div style="margin-left:auto;text-align:right;min-width:120px">
+            <div id="localTime" class="meta">Local: --</div>
+            <div id="tz" class="meta">TZ: --</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="icon-wrap">
+            <img id="condIcon" src="" alt="weather icon" />
+          </div>
+          <div class="cond">
+            <div class="temp-row">
+              <div class="big-temp" id="tempC">--°C</div>
+              <div style="min-width:80px">
+                <div class="text" id="condText">--</div>
+                <div class="meta" id="feels">Feels like --°</div>
+              </div>
+            </div>
+            <div class="small-stat" id="stats">
+              <div class="pill" id="humidity">Humidity: --%</div>
+              <div class="pill" id="wind">Wind: -- kph</div>
+              <div class="pill" id="vis">Vis: -- km</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-row">
+          <div class="info-card">
+            <h4>Air Quality</h4>
+            <div class="aq">
+              <div class="meter" id="aqIndex">--</div>
+              <div>
+                <div id="aqText" style="font-weight:600">--</div>
+                <div class="meta" id="aqDetails">PM2.5: -- µg/m³</div>
+              </div>
+            </div>
+          </div>
+          <div class="info-card">
+            <h4>Pressure & Gust</h4>
+            <div style="display:flex;gap:10px;align-items:center">
+              <div style="font-weight:700;font-size:20px" id="pressure">-- mb</div>
+              <div class="meta" id="gust">Gust: -- kph</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="forecast">
+          <div class="day" id="todayForecast">
+            <div>
+              <div style="font-weight:700" id="forecastDate">Today</div>
+              <div class="meta" id="forecastCond">--</div>
+            </div>
+            <div style="text-align:right">
+              <div id="tempRange">-- / --°C</div>
+              <div class="meta" id="chanceRain">Rain: --%</div>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="margin:10px 0 8px 0">Hourly</h4>
+            <div class="hourly" id="hourlyContainer" tabindex="0" aria-label="Hourly forecast">
+              
+            </div>
+          </div>
+        </div>
+
+        <footer>made by harish</footer>
+      </div>
+
+      <div class="right">
+        <div class="info-card">
+          <h4>Detailed metrics</h4>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px">
+            <div class="meta">Dewpoint <div id="dew">--°C</div></div>
+            <div class="meta">UV <div id="uv">--</div></div>
+            <div class="meta">Cloud <div id="cloud">--%</div></div>
+            <div class="meta">Precip <div id="precip">-- mm</div></div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h4>Location & Sunrise / Sunset</h4>
+          <div style="display:flex;justify-content:space-between;margin-top:6px">
+            <div>
+              <div class="meta">Lat / Lon</div>
+              <div id="latlon">--</div>
+            </div>
+            <div style="text-align:right">
+              <div class="meta">Sunrise</div>
+              <div id="sunrise">--</div>
+              <div class="meta">Sunset</div>
+              <div id="sunset">--</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h4>At a glance</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <div class="pill" id="windDir">Dir: --</div>
+            <div class="pill" id="windMph">-- mph</div>
+            <div class="pill" id="chanceSnow">Snow: --%</div>
+            <div class="pill" id="pressureIn">-- in</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
